@@ -12,8 +12,8 @@ const basePath = import.meta.env.BASE_URL;
 const contentByPage = {
   es: {
     home: {
-      headingHtml: `ASÍ FUE LA <a href="${basePath}forum-2025">EDICIÓN 2025</a>`,
-      videoSrc: 'https://www.youtube-nocookie.com/embed/9yvz9I8GB7I?si=2VH1DfCuNJQ8y5yn',
+      headingHtml: `ASÍ FUE LA EDICIÓN 2026`,
+      videoSrc: 'https://www.youtube-nocookie.com/embed/CNV4kUePs3M?si=2VH1DfCuNJQ8y5yn',
     },
     'forum-2024': {
       headingHtml: 'ASÍ FUE LA EDICIÓN 2024',
@@ -26,15 +26,15 @@ const contentByPage = {
   },
   en: {
     home: {
-      headingHtml: `THIS WAS THE <a href="${basePath}en/forum-2025">2025 EDITION</a>`,
-      videoSrc: 'https://www.youtube-nocookie.com/embed/9yvz9I8GB7I?si=2VH1DfCuNJQ8y5yn',
+      headingHtml: `THAT WAS THE 2026 EDITION`,
+      videoSrc: 'https://www.youtube-nocookie.com/embed/CNV4kUePs3M?si=2VH1DfCuNJQ8y5yn',
     },
     'forum-2024': {
-      headingHtml: 'THIS WAS THE 2024 EDITION',
+      headingHtml: 'THAT WAS THE 2024 EDITION',
       videoSrc: 'https://www.youtube-nocookie.com/embed/ye_h5Z610l0?si=IgjY_3ITG0N7Jdkn',
     },
     'forum-2025': {
-      headingHtml: 'THIS WAS THE 2025 EDITION',
+      headingHtml: 'THAT WAS THE 2025 EDITION',
       videoSrc: 'https://www.youtube-nocookie.com/embed/9yvz9I8GB7I?si=2VH1DfCuNJQ8y5yn',
     },
   },
@@ -48,7 +48,7 @@ const pageContent = contentByPage[lang][pageId];
     <div class="container">
       <div class="row">
         <div class="col-12 text-md-center">
-          <h3 class="tit-seccion azul" set:html={pageContent.headingHtml}></h3>
+          <h3 class="tit-seccion gris" set:html={pageContent.headingHtml}></h3>
           <div class="wrapper-video">
             <YouTubeConsentEmbed locale={lang} src={pageContent.videoSrc} />
           </div>
