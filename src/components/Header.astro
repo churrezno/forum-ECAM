@@ -1,7 +1,7 @@
 ---
 interface Props {
   locale: 'es' | 'en';
-  pageId: 'home' | 'forum-2024' | 'forum-2025' | 'news' | 'activities' | 'legal';
+  pageId: 'home' | 'photo-gallery' | 'forum-2024' | 'forum-2025' | 'news' | 'activities' | 'legal';
   currentRoute: string;
   counterpartRoute: string;
 }
@@ -15,6 +15,7 @@ const counterpartHref = withBase(counterpartRoute);
 const homeHref = isEnglish ? withBase('/en/') : withBase('/');
 const editionsLabel = isEnglish ? 'Editions' : 'Ediciones';
 const newsLabel = isEnglish ? 'News' : 'Noticias';
+const photoGalleryLabel = isEnglish ? 'Photo Gallery' : 'Galería de Fotos';
 const homeAnchorHref =
   pageId === 'activities'
     ? withBase('/#proyectos')
@@ -25,6 +26,7 @@ const homeAnchorHref =
         : withBase('/#finde');
 const homeAnchorLabel = pageId === 'activities' ? 'Proyectos' : 'FINDE';
 const newsHref = isEnglish ? withBase('/en/news') : withBase('/noticias');
+const photoGalleryHref = 'https://drive.google.com/drive/folders/1n5SRpPgh43i7_HwSczN-Nqj8bzkmLAVk';
 const editions = [
   { id: 'forum-2024', label: 'Forum 2024', href: isEnglish ? withBase('/en/forum-2024') : withBase('/forum-2024') },
   { id: 'forum-2025', label: 'Forum 2025', href: isEnglish ? withBase('/en/forum-2025') : withBase('/forum-2025') },
@@ -95,6 +97,15 @@ const langEnLabel = isEnglish ? 'Switch to English' : 'Cambiar a inglés';
                       </li>
                     ))}
                   </ul>
+                </li>
+                <li class="nav-item">
+                  <a
+                    class:list={['nav-link']}
+                    href={photoGalleryHref}
+                    target="_blank"
+                  >
+                    {photoGalleryLabel}
+                  </a>
                 </li>
                 <li class="separador d-none d-lg-block">
                   <img src={separatorIcon} alt="" aria-hidden="true" />
