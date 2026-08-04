@@ -4,52 +4,9 @@ import SeminarsSection from '../../components/SeminarsSection.astro';
 import ProjectsSection from '../../components/ProjectsSection.astro';
 import CommitteesSection from '../../components/CommitteesSection.astro';
 import NewsSection from '../../components/NewsSection.astro';
-import ConvocatoriasSection from '../../components/ConvocatoriasSection.astro';
 import VideoSection from '../../components/VideoSection.astro';
 import SponsorsSection from '../../components/SponsorsSection.astro';
 const basePath = import.meta.env.BASE_URL;
-
-const segment0Html = `
-    <section id="about">
-        <div class="container">
-            <div class="row">
-                <div class="col col-md-8">
-                    <h3 class="tit-seccion rojo">ABOUT</h3>
-                    <p>ECAM FORUM is an international co-production market and industry event dedicated to promoting the Spanish audiovisual sector. It serves as a bridge between the national and international audiovisual industries, connecting top creative talent with a prominent delegation of independent cinema professionals from around the world.</p>
-                    <p>An industry-focused event structured around four project presentation sections — <em>Films to Come</em> (feature films in development), <em>Last Push</em> (feature films in post-production), <em>Forum Shorts</em> (short films), and <em>ECAM Series Market</em> (TV series). The event also features a curated program of professional workshops and panels <em>(Industry Talks)</em>, a space for multidisciplinary dialogue and reflection <em>(The State of Things),</em> and <em>FINDE,</em> a forum dedicated to investment and financing in independent cinema.</p>
-                    <p>In just two editions, ECAM FORUM has established as a key new international co-production forum in Spain with a strong editorial line bringing together high-level projects and attracting some of the key players of independent cinema internationally.</p>
-                    <p>ECAM FORUM is visited by artistic directors and programmers from festivals such as Cannes, Venice, Berlinale, Sundance, Locarno, Rotterdam, Toronto, San Sebastián, New York Film Festival, MoMA, Marrakech, Thessaloniki, Zurich, Series Mania, sales agents such as Coproduction Office, Goodfellas, MK2, Le Pacte, Memento, Films Boutique, and Alpha Violet; markets such as Les Arcs, MIA Market, MAFIZ, BAM Bogotá, and Cinemart; and leading independent production companies from France, Italy, Sweden, Belgium, the US, Portugal, Austria, Germany, Greece, Canada, Argentina, Colombia, Peru, and Uruguay, among others.</p>
-                    <p>Films presented at ECAM Forum have in only two years made it to premiere at Venice, Toronto, Locarno, Rotterdam, San Sebastián, Sitges and FID Marseille; and have also played at festivals such as Chicago, Indielisboa, Karlovy Vary, Jeonju, Málaga, BFI London, Les Arcs, Thessaloniki, AFI Fest, Transylvania, Palm Springs, and Vancouver, including films like <em>Los Tortuga</em> by <strong>Belén Funes</strong> (TIFF Toronto 2024), <em>Milkteeth</em> by <strong>Mihai Mincan</strong> (Venecia 2025), <em>Last Night I Conquered the City of Thebes</em> by <strong>Gabriel Azorín</strong> (Giornate Venecia 2025), <em>Balearic</em> by <strong>Ion de Sosa</strong> (Locarno 2025), <em>Gods of Stone</em> by <strong>Ivan Castiñeiras</strong> (IFFR Rotterdam 2025), <em>Ariel</em> by <strong>Lois Patiño</strong> (IFFR Rotterdam 2025), <em>Hanami</em> by <strong>Denise Fernandes</strong> (Locarno 2024), <em>Aro Berria</em> by <strong>Irati Gorostidi</strong> (San Sebastián 2025). </p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section id="finde" class="bg-azul">
-        <div class="container">
-            <div class="row mb-4">
-                <div class="col-12 col-md-8">
-                    <img class="logo-finde" src="${basePath}images/logo-FINDE.svg" alt="FINDE - Madrid's Meetings on Financing, Investment, and Independent Film">
-                    <p class="blanco"><strong>Madrid's Meetings on Financing, Investment, and Independent Film</strong> was launched in 2025 by ECAM and the Madrid Audiovisual Cluster with the strategic objective of connecting the independent film sector with new financing and investment models. FINDE aims to build bridges and <strong>provide producers with concrete tools to explore new financial models and facilitate mutual understanding between investors, funds and creators.</strong> Over two days, the Meetings combine specialized training on private investment and equity for producers, presentations by international funds, and meetings between funds, investors, independent producers, and industry professionals.</p>
-                    <p class="blanco">The first edition featured some of the most important investors in Europe focused on financing independent film, such as Together Fund and Logical Pictures, as well as representatives like Rémi Burah (CEO of ARTE/Cofinova), Giorgos Karnavas (CEO and founder of Heretic), and Sophie Erbs (producer and founder of Gaijin). It also had the participation of María González Veracruz - Secretary of State for Digitalization and Artificial Intelligence, María Coronado from SETT (Spanish Society for Technological Transformation), as well as representatives from the Community of Madrid and the Madrid City Council.</p>
-                </div>
-                <div class="col-12 col-md-4 bkg">
-                </div>
-            </div>
-            
-            <div class="row">
-                <div class="col-12 col-md-4 mb-2">
-                    <img src="${basePath}images/finde-1.jpg" alt="FINDE 2025 - Madrid financing and investment meetings for independent cinema, first edition">
-                </div>
-                <div class="col-12 col-md-4 mb-2">
-                    <img src="${basePath}images/finde-2.jpg" alt="FINDE 2025 - Producers and investors networking at independent film financing event">
-                </div>
-                <div class="col-12 col-md-4 mb-2">
-                    <img src="${basePath}images/finde-4.jpg" alt="FINDE 2025 - International film funds presentation for independent cinema financing">
-                </div>
-            </div>
-        </div>
-    </section>`;
 ---
 
 <LegacyPage
@@ -109,43 +66,50 @@ hasSeminarModal={true}
     </div>
 </section>
 
+<VideoSection lang={"en"} pageId={"home"} />
 <ProjectsSection lang={"en"} pageId={"forum-2026"} />
 <CommitteesSection lang={"en"} pageId={"forum-2026"} />
 <SeminarsSection lang={"en"} pageId={"forum-2026"} year={2026} />
-
-<section id="acreditaciones">
+<section id="about">
     <div class="container">
         <div class="row">
-            <div class="col-12 col-md-8">
-                <h3 class="tit-seccion azul">ACCREDITATIONS</h3>
-            </div>
-            <div class="col-12 col-md-6 col-lg-8">
-                <p class="azul">The accreditation period for the third edition of ECAM Forum is now open. It is intended for audiovisual industry professionals, press, and students.</p>
-                <p class="azul">The accreditation is free of charge and is processed through the FestiCiné platform.</p>
-                <p class="azul">Please note that it is personal and non-transferable and will grant access to:</p>
-                <ul class="azul">
-                    <li>Project pitches in the sections of <em>Films to Come</em> (feature films), <em>Forum Shorts,</em> and <em>Series.</em></li>
-                    <li>ECAM Forum Industry Platform at FestiCiné. This includes access to consult program and Who is Who directory.</li>
-                    <li>ECAM Forum - Industry Talks. Presentations and panels about the current state of the audiovisual industry.</li>
-                    <li>Access to the professional Forum space in <em>Sala Taller.</em></li>
-                </ul>
-                <p class="azul">All these activities have free access with accreditation until the venue reaches full capacity.</p>
-                <p class="azul">If you have questions, we prepared a FAQs - ECAM Forum Accreditations document that you can consult <a href={`${basePath}pdf/FORUM_FAQ_2026_ENG.pdf`} target="_blank" class="rojo fw-bold">here.</a></p>
-                <p class="azul">For more information, get in touch at: <a href="mailto:forum@ecam.es" class="rojo fw-bold">forum@ecam.es</a></p>
-            </div>
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="wrapper text-center">
-                    <p>Application period</p>
-                    <p class="fw-bold">CLOSED</p>
-                </div>
+            <div class="col col-md-8">
+                <h3 class="tit-seccion rojo">ABOUT</h3>
+                <p>ECAM FORUM is an international co-production market and industry event dedicated to promoting the Spanish audiovisual sector. It serves as a bridge between the national and international audiovisual industries, connecting top creative talent with a prominent delegation of independent cinema professionals from around the world.</p>
+                <p>An industry-focused event structured around four project presentation sections — <em>Films to Come</em> (feature films in development), <em>Last Push</em> (feature films in post-production), <em>Forum Shorts</em> (short films), and <em>ECAM Series Market</em> (TV series). The event also features a curated program of professional workshops and panels <em>(Industry Talks)</em>, a space for multidisciplinary dialogue and reflection <em>(The State of Things),</em> and <em>FINDE,</em> a forum dedicated to investment and financing in independent cinema.</p>
+                <p>In just two editions, ECAM FORUM has established as a key new international co-production forum in Spain with a strong editorial line bringing together high-level projects and attracting some of the key players of independent cinema internationally.</p>
+                <p>ECAM FORUM is visited by artistic directors and programmers from festivals such as Cannes, Venice, Berlinale, Sundance, Locarno, Rotterdam, Toronto, San Sebastián, New York Film Festival, MoMA, Marrakech, Thessaloniki, Zurich, Series Mania, sales agents such as Coproduction Office, Goodfellas, MK2, Le Pacte, Memento, Films Boutique, and Alpha Violet; markets such as Les Arcs, MIA Market, MAFIZ, BAM Bogotá, and Cinemart; and leading independent production companies from France, Italy, Sweden, Belgium, the US, Portugal, Austria, Germany, Greece, Canada, Argentina, Colombia, Peru, and Uruguay, among others.</p>
+                <p>Films presented at ECAM Forum have in only two years made it to premiere at Venice, Toronto, Locarno, Rotterdam, San Sebastián, Sitges and FID Marseille; and have also played at festivals such as Chicago, Indielisboa, Karlovy Vary, Jeonju, Málaga, BFI London, Les Arcs, Thessaloniki, AFI Fest, Transylvania, Palm Springs, and Vancouver, including films like <em>Los Tortuga</em> by <strong>Belén Funes</strong> (TIFF Toronto 2024), <em>Milkteeth</em> by <strong>Mihai Mincan</strong> (Venecia 2025), <em>Last Night I Conquered the City of Thebes</em> by <strong>Gabriel Azorín</strong> (Giornate Venecia 2025), <em>Balearic</em> by <strong>Ion de Sosa</strong> (Locarno 2025), <em>Gods of Stone</em> by <strong>Ivan Castiñeiras</strong> (IFFR Rotterdam 2025), <em>Ariel</em> by <strong>Lois Patiño</strong> (IFFR Rotterdam 2025), <em>Hanami</em> by <strong>Denise Fernandes</strong> (Locarno 2024), <em>Aro Berria</em> by <strong>Irati Gorostidi</strong> (San Sebastián 2025). </p>
             </div>
         </div>
     </div>
 </section>
 
-<Fragment set:html={segment0Html} />
+<section id="finde" class="bg-azul">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12 col-md-8">
+                <img class="logo-finde" src={`${basePath}images/logo-FINDE.svg`} alt="FINDE - Madrid's Meetings on Financing, Investment, and Independent Film">
+                <p class="blanco"><strong>Madrid's Meetings on Financing, Investment, and Independent Film</strong> was launched in 2025 by ECAM and the Madrid Audiovisual Cluster with the strategic objective of connecting the independent film sector with new financing and investment models. FINDE aims to build bridges and <strong>provide producers with concrete tools to explore new financial models and facilitate mutual understanding between investors, funds and creators.</strong> Over two days, the Meetings combine specialized training on private investment and equity for producers, presentations by international funds, and meetings between funds, investors, independent producers, and industry professionals.</p>
+                <p class="blanco">The first edition featured some of the most important investors in Europe focused on financing independent film, such as Together Fund and Logical Pictures, as well as representatives like Rémi Burah (CEO of ARTE/Cofinova), Giorgos Karnavas (CEO and founder of Heretic), and Sophie Erbs (producer and founder of Gaijin). It also had the participation of María González Veracruz - Secretary of State for Digitalization and Artificial Intelligence, María Coronado from SETT (Spanish Society for Technological Transformation), as well as representatives from the Community of Madrid and the Madrid City Council.</p>
+            </div>
+            <div class="col-12 col-md-4 bkg">
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12 col-md-4 mb-2">
+                <img src={`${basePath}images/finde-1.jpg`} alt="FINDE 2025 - Madrid financing and investment meetings for independent cinema, first edition">
+            </div>
+            <div class="col-12 col-md-4 mb-2">
+                <img src={`${basePath}images/finde-2.jpg`} alt="FINDE 2025 - Producers and investors networking at independent film financing event">
+            </div>
+            <div class="col-12 col-md-4 mb-2">
+                <img src={`${basePath}images/finde-4.jpg`} alt="FINDE 2025 - International film funds presentation for independent cinema financing">
+            </div>
+        </div>
+    </div>
+</section>
 <NewsSection lang={"en"} pageId={"home"} />
-<ConvocatoriasSection lang={"en"} />
-<VideoSection lang={"en"} pageId={"home"} />
 <SponsorsSection lang={"en"} />
 </LegacyPage>
