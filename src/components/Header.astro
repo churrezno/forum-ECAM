@@ -15,18 +15,14 @@ const counterpartHref = withBase(counterpartRoute);
 const homeHref = isEnglish ? withBase('/en/') : withBase('/');
 const editionsLabel = isEnglish ? 'Editions' : 'Ediciones';
 const newsLabel = isEnglish ? 'News' : 'Noticias';
-const photoGalleryLabel = isEnglish ? 'Photo Gallery' : 'Galería de Fotos';
-const homeAnchorHref =
-  pageId === 'activities'
-    ? withBase('/#proyectos')
-    : pageId === 'home'
-      ? '#finde'
-      : isEnglish
-        ? withBase('/en/#finde')
-        : withBase('/#finde');
-const homeAnchorLabel = pageId === 'activities' ? 'Proyectos' : 'FINDE';
+const photoGalleryLabel = isEnglish ? 'Photo Gallery' : 'Galería';
 const newsHref = isEnglish ? withBase('/en/news') : withBase('/noticias');
 const photoGalleryHref = 'https://drive.google.com/drive/folders/1n5SRpPgh43i7_HwSczN-Nqj8bzkmLAVk';
+const homeAnchors = [
+  { id: 'about', label: 'About', href: isEnglish ? withBase('/en/#about') : withBase('/#about') },
+  { id: 'proyectos', label: isEnglish ? 'Projects' : 'Proyectos', href: isEnglish ? withBase('/en/#proyectos') : withBase('/#proyectos') },
+  { id: 'finde', label: 'FINDE', href: isEnglish ? withBase('/en/#finde') : withBase('/#finde') },
+];
 const editions = [
   { id: 'forum-2024', label: 'Forum 2024', href: isEnglish ? withBase('/en/forum-2024') : withBase('/forum-2024') },
   { id: 'forum-2025', label: 'Forum 2025', href: isEnglish ? withBase('/en/forum-2025') : withBase('/forum-2025') },
@@ -61,9 +57,18 @@ const langEnLabel = isEnglish ? 'Switch to English' : 'Cambiar a inglés';
             </button>
             <div class="collapse navbar-collapse" id="navbarTogglerForum">
               <ul class="navbar-nav mt-4 mt-lg-0 ms-auto mb-2 mb-lg-0 text-end">
-                <li class="nav-item">
-                  <a class="nav-link" href={homeAnchorHref}>{homeAnchorLabel}</a>
-                </li>
+
+                {homeAnchors.map((anchor) => (
+                  <li class="nav-item">
+                    <a
+                      class:list={['nav-link']}
+                      href={anchor.href}
+                    >
+                      {anchor.label}
+                    </a>
+                  </li>
+                ))}
+
                 <li class="nav-item">
                   <a
                     class:list={['nav-link', { active: pageId === 'news' }]}
@@ -73,13 +78,6 @@ const langEnLabel = isEnglish ? 'Switch to English' : 'Cambiar a inglés';
                     {newsLabel}
                   </a>
                 </li>
-                {pageId === 'activities' && !isEnglish && (
-                  <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href={withBase('/actividades')}>
-                      Actividades
-                    </a>
-                  </li>
-                )}
                 <li class="nav-item dropdown">
                   <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     {editionsLabel}
