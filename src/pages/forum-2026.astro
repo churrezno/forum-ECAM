@@ -1,0 +1,30 @@
+---
+import Edition2026Links from '../components/Edition2026Links.astro';
+import LegacyPage from '../components/LegacyPage.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import CommitteesSection from '../components/CommitteesSection.astro';
+import SeminarsSection from '../components/SeminarsSection.astro';
+---
+
+<LegacyPage
+  title="ECAM Forum 2026 | Proyectos, comités y actividades"
+  lang="es"
+  description="Proyectos seleccionados, comités y actividades de la edición 2026 de ECAM Forum."
+  ogUrl="https://ecamforum.es/forum-2026"
+  pageId="forum-2026"
+  currentRoute="/forum-2026"
+  counterpartRoute="/en/forum-2026"
+  loadLegacyInteractive
+  loadModernInteractive
+  hasProject2025Modal
+  hasSeminarModal
+>
+  <section id="intro" class="edition-2026-intro">
+    <div class="container">
+      <Edition2026Links lang="es" archive />
+    </div>
+  </section>
+  <ProjectsSection lang="es" pageId="forum-2026" />
+  <CommitteesSection lang="es" pageId="forum-2026" />
+  <SeminarsSection lang="es" year={2026} />
+</LegacyPage>

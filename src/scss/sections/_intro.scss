@@ -35,6 +35,17 @@
 
 
 
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .edition-2026-intro .row > :last-child .btn-cta-pq {
+        padding-inline: .5rem 2.5rem;
+
+        svg {
+            width: 1.5rem;
+            right: .5rem;
+        }
+    }
+}
+
 @media (min-width: 768px) {
     
     #intro {

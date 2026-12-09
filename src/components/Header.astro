@@ -1,7 +1,7 @@
 ---
 interface Props {
   locale: 'es' | 'en';
-  pageId: 'home' | 'photo-gallery' | 'forum-2024' | 'forum-2025' | 'news' | 'activities' | 'legal';
+  pageId: 'home' | 'photo-gallery' | 'forum-2024' | 'forum-2025' | 'forum-2026' | 'news' | 'activities' | 'legal';
   currentRoute: string;
   counterpartRoute: string;
 }
@@ -20,12 +20,13 @@ const newsHref = isEnglish ? withBase('/en/news') : withBase('/noticias');
 const photoGalleryHref = 'https://drive.google.com/drive/folders/1n5SRpPgh43i7_HwSczN-Nqj8bzkmLAVk';
 const homeAnchors = [
   { id: 'about', label: 'About', href: isEnglish ? withBase('/en/#about') : withBase('/#about') },
-  { id: 'proyectos', label: isEnglish ? 'Projects' : 'Proyectos', href: isEnglish ? withBase('/en/#proyectos') : withBase('/#proyectos') },
+  { id: 'proyectos', label: isEnglish ? 'Projects' : 'Proyectos', href: isEnglish ? withBase('/en/forum-2026/#proyectos') : withBase('/forum-2026/#proyectos') },
   { id: 'finde', label: 'FINDE', href: isEnglish ? withBase('/en/#finde') : withBase('/#finde') },
 ];
 const editions = [
   { id: 'forum-2024', label: 'Forum 2024', href: isEnglish ? withBase('/en/forum-2024') : withBase('/forum-2024') },
   { id: 'forum-2025', label: 'Forum 2025', href: isEnglish ? withBase('/en/forum-2025') : withBase('/forum-2025') },
+  { id: 'forum-2026', label: 'Forum 2026', href: isEnglish ? withBase('/en/forum-2026') : withBase('/forum-2026') },
 ];
 const separatorIcon = `${basePath}images/ico_chile-blanco.svg`;
 const navLabel = isEnglish ? 'Main navigation' : 'Navegación principal';
