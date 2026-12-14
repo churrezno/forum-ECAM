@@ -5,6 +5,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const basePath = import.meta.env.BASE_URL;
+const resolveHref = (href: string) => {
+  if (URL.canParse(href) || href.startsWith('//')) return href;
+  return `${basePath.replace(/\/$/, '')}/${href.replace(/^\//, '')}`;
+};
 
 const contentByLang = {
   es: {
@@ -15,11 +19,11 @@ const contentByLang = {
         body: 'La sección FILMS TO COME está destinada a apoyar <strong>proyectos de largometraje de alto valor artístico en fase de desarrollo,</strong> búsqueda de financiación, coproducción y posicionamiento del proyecto a nivel internacional. Podrán presentarse proyectos nacionales e internacionales cuya dirección esté desarrollando su primer, segundo o tercer largometraje.',
         links: [
           {
-            href: '/pdf/ECAM_Forum_2026_Bases_Films_to_Come_1.pdf',
+            href: '/pdf/ECAM_Forum_Bases_Films_to_Come_2027.pdf',
             cta: 'Bases',
           },
           {
-            href: '/',
+            href: 'https://projects-ecamforum.festicine.pro/en/project',
             cta: 'Inscríbete',
           }
         ] 
@@ -29,11 +33,11 @@ const contentByLang = {
         body: 'La sección LAST PUSH está destinada a apoyar <strong>largometrajes en fase de montaje,</strong> con alto potencial artístico y proyección internacional, que busquen completar su proceso de posproducción y establecer conexiones con programadores de festivales, agentes de ventas, distribuidores y financiadores para impulsar su recorrido en el circuito internacional.',
         links: [
           {
-            href: '/pdf/ECAM_Forum_2026_Bases_Last_Push.pdf',
+            href: '/pdf/ECAM_Forum_Bases_Last_Push_2027.pdf',
             cta: 'Bases',
           },
           {
-            href: '/',
+            href: 'https://projects-ecamforum.festicine.pro/wip',
             cta: 'Inscríbete',
           }
         ] 
@@ -48,11 +52,11 @@ const contentByLang = {
         body: 'The FILMS TO COME section is aimed at <strong>supporting feature film projects in the development stage</strong> with strong artistic value, seeking financing, co-production opportunities and international positioning. National and international projects directed by filmmakers developing their first, second or third feature film are eligible to apply.',
         links: [
           {
-            href: '/pdf/ECAM_Forum_2026_Rules_&_Regulations_Films_To_Come.pdf',
+            href: '/pdf/ECAM_Forum_Rules_&_Regulations_Films_To_Come_2027.pdf',
             cta: 'Rules & Regulations',
           },
           {
-            href: '/',
+            href: 'https://projects-ecamforum.festicine.pro/en/project',
             cta: 'Sign up',
           }
         ] 
@@ -62,11 +66,11 @@ const contentByLang = {
         body: 'The LAST PUSH section is aimed at <strong>supporting feature films in stages of editing and post-production,</strong> with strong artistic value and international potential, seeking to connect with festival programmers, sales agents, distributors and other international industry professionals to strengthen their positioning and launch their journey through the international film circuit.',
         links: [
           {
-            href: '/pdf/ECAM_Forum_2026_Rules_&_Regulations_Last_Push.pdf',
+            href: '/pdf/ECAM_Forum_Rules_&_Regulations_Last_Push_2027.pdf',
             cta: 'Rules & Regulations',
           },
           {
-            href: '/',
+            href: 'https://projects-ecamforum.festicine.pro/wip',
             cta: 'Sign up',
           }
         ] 
@@ -89,7 +93,7 @@ const content = contentByLang[lang];
           <h4 class="tit-convo rojo">{item.title}</h4>
           <p set:html={item.body}></p>
           {item.links.map((link) => (
-            <a href={`${basePath}${link.href.replace(/^\//, '')}`} class="btn btn-border btn-border-blanco mt-2 me-2" target="_blank">{link.cta}</a>
+            <a href={resolveHref(link.href)} class="btn btn-border btn-border-blanco mt-2 me-2" target="_blank">{link.cta}</a>
           ))}
         </div>
       ))}
